@@ -1,0 +1,125 @@
+#1.python program to print only the words of length greater than 5.
+string=input("Enter a string:")
+s=string.split()
+l=[]
+print("Words with more than 5 letters:")
+for x in s:
+    if len(x)>5:
+        print(x)
+
+
+#2.python program to display characters at odd positions and even positions for the string.
+odd=[]
+even=[]
+string=input("Enter a string:")
+index=0
+for i in string:
+    if (index+1)%2==1:
+        odd.append(i)
+    else:
+        even.append(i)
+    index+=1
+print("Characters in odd positions:\n",odd)
+print("Characters in even positions:\n",even)
+
+
+#3.python program to check the given two strings are anagram or not.
+s1 = input("Enter a string:")
+s2 = input("Enter another string:")
+l = list(s1.upper())
+for ch in s2.upper():
+    if ch in l:
+        l.remove(ch)
+    else:
+        print("Not an anagram")
+        break
+else:
+    print("Is an anagram")
+
+
+#4.python program to repeat the letter by the given number.
+#eg. :g4u2 should give “gggguu” os output.
+st=input(“Enter the string:”)
+final=’’
+for x in st:
+    if x.isalpha():
+         final=final+x
+         val=x
+    else:
+         final=final+val*(int(x)-1
+print(final) 
+
+
+#5.program to  check if a password is valid or not based on the password polices mentioned 
+pwd=input("Enter password:")
+f=0
+d=0
+l=0
+u=0
+sp=0
+if len(pwd)<=8 and len(pwd)>=15:
+    f=1
+for x in pwd:
+    if x.isspace():
+        f=1
+        break
+    elif x.isdigit():
+        d+=1
+    elif x.isupper():
+        u+=1
+    elif x.islower():
+        l+=1
+    else:
+        sp+=1
+if (d!=0 and l!=0 and f==0 and u!=0 and sp!=0):
+    print ("Password valid")
+else:
+    print("Password invalid")
+
+
+#6.Python program to add ‘ing’ or 'ly' at the end of a given string (length should be at least 3)
+s = input(“Enter a string:”)
+if len(s) >=3:
+result = s
+elif s.endswith(“ing”):
+result = s + “ly”
+else:
+result = s + “ing”;
+print(“Result:”, result)
+
+
+#7.Hacker rank problem :merge the tools:
+string=input("String:")
+k=int(input("k="))
+i=0
+j=0
+n=len(string)
+t=[]
+for i in range(0,n,k):
+        t.append(string[i:i+k])
+u=[]
+i=0
+for i in range(len(t)):
+    u.append(list(dict.fromkeys(t[i])))
+S=' '
+for j in range(len(u)):
+    S=''.join(u[j])
+    print(S)
+
+#8.Hacker rank problem :Minion Game:
+string=input("Enter string:")
+i=0
+p1=0
+p2=0
+for x in string:
+    if x in "AEIOU":
+        p2+=(len(string)-i)
+    else:
+        p1+=(len(string)-i)
+    i+=1
+if p1>p2:
+    print("Stuart",p1)
+elif p2>p1:
+    print("Kevin",p2)
+else:
+    print("Draw")
